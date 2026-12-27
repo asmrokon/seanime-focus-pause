@@ -6,11 +6,11 @@
     "language": "javascript",
     "type": "plugin",
     "description": "Automatically pauses video when Seanime loses focus and resumes when focused again.",
-    "author": "Spook",
+    "author": "Spook D. Lestibournes",
     "icon": "",
     "website": "https://github.com/asmrokon/seanime-focus-pause",
     "lang": "multi",
-    "payloadURI": "https://raw.githubusercontent.com/asmrokon/seanime-focus-pause/refs/heads/main/focuspause.js",
+    "payloadURI": "https://raw.githubusercontent.com/asmrokon/seanime-focus-pause/refs/heads/main/focus-pause.js",
     "isDevelopment": false,
     "plugin": {
         "version": "1",
