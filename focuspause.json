@@ -1,0 +1,32 @@
+{
+    "id": "focuspause",
+    "name": "FocusPause",
+    "version": "1.0.0",
+    "manifestURI": "https://raw.githubusercontent.com/asmrokon/seanime-focus-pause/main/focuspause.json",
+    "language": "javascript",
+    "type": "plugin",
+    "description": "Automatically pauses video when Seanime loses focus and resumes when focused again.",
+    "author": "Spook",
+    "icon": "",
+    "website": "https://github.com/asmrokon/seanime-focus-pause",
+    "lang": "multi",
+    "payloadURI": "https://raw.githubusercontent.com/asmrokon/seanime-focus-pause/refs/heads/main/focuspause.js",
+    "isDevelopment": false,
+    "plugin": {
+        "version": "1",
+        "permissions": {
+            "scopes": [
+                "playback"
+            ],
+            "allow": {
+                "unsafeFlags": [
+                    {
+                        "flag": "dom-script-manipulation",
+                        "reason": "Injects JavaScript to monitor window focus."
+                    }
+                ]
+            }
+        }
+    }
+}
+
