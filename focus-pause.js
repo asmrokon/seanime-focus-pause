@@ -1,10 +1,12 @@
 function init() {
     $ui.register((ctx) => {
         console.log("[FocusPause] Initializing");
+        console.log("[FocusPause] Praise the Fool!");
 
         ctx.dom.onReady(() => {
             const videoCore = ctx.videoCore;
 
+            // The gray fog descends when Seanime loses focus.
             const EVENT_BLUR = "focus-pause-blur";
             const EVENT_FOCUS = "focus-pause-focus";
 
@@ -18,22 +20,24 @@ function init() {
             let removeBlurListener = null;
             let removeFocusListener = null;
 
-            function cancelTimer(cancel) {
+            function dismissTheMessenger(cancel) {
                 if (cancel) {
                     cancel();
                 }
             }
 
-            function clearTracking() {
+            // No prophecy survives a new playback session.
+            function buryTheOldProphecy() {
                 pausedByUs = false;
                 trackedPlaybackId = null;
                 pendingOwnPause = false;
 
-                cancelTimer(ownPauseTimer);
+                dismissTheMessenger(ownPauseTimer);
                 ownPauseTimer = null;
             }
 
-            function getPlayback() {
+            // Through the gray fog, we seek only Seanime's own playback.
+            function gazeIntoTheGrayFog() {
                 try {
                     const status = videoCore.getPlaybackStatus();
                     const state = videoCore.getPlaybackState();
@@ -69,8 +73,9 @@ function init() {
                 }
             }
 
-            function pausePlayback() {
-                const playback = getPlayback();
+            // The Fool commands a pause, but never pauses what is already paused.
+            function askTheFoolForAPause() {
+                const playback = gazeIntoTheGrayFog();
 
                 if (!playback || playback.paused || pausedByUs) {
                     return;
@@ -80,7 +85,7 @@ function init() {
                 pausedByUs = true;
                 pendingOwnPause = true;
 
-                cancelTimer(ownPauseTimer);
+                dismissTheMessenger(ownPauseTimer);
 
                 ownPauseTimer = ctx.setTimeout(() => {
                     pendingOwnPause = false;
@@ -100,19 +105,20 @@ function init() {
                         error
                     );
 
-                    clearTracking();
+                    buryTheOldProphecy();
                 }
             }
 
-            function resumePlayback() {
+            // Return from the gray fog, but never resurrect a different playback session.
+            function returnFromTheGrayFog() {
                 if (!pausedByUs || !trackedPlaybackId) {
                     return;
                 }
 
-                const playback = getPlayback();
+                const playback = gazeIntoTheGrayFog();
 
                 if (!playback) {
-                    clearTracking();
+                    buryTheOldProphecy();
                     return;
                 }
 
@@ -121,12 +127,12 @@ function init() {
                         "[FocusPause] Playback changed; not resuming"
                     );
 
-                    clearTracking();
+                    buryTheOldProphecy();
                     return;
                 }
 
                 if (!playback.paused) {
-                    clearTracking();
+                    buryTheOldProphecy();
                     return;
                 }
 
@@ -144,30 +150,30 @@ function init() {
                     );
                 }
 
-                clearTracking();
+                buryTheOldProphecy();
             }
 
-            function scheduleFocusChange(focused) {
+            function sequenceTheFateOfFocus(focused) {
                 if (lastFocusState === focused) {
                     return;
                 }
 
                 lastFocusState = focused;
 
-                cancelTimer(focusTimer);
+                dismissTheMessenger(focusTimer);
 
                 focusTimer = ctx.setTimeout(() => {
                     focusTimer = null;
 
                     if (focused) {
-                        resumePlayback();
+                        returnFromTheGrayFog();
                     } else {
-                        pausePlayback();
+                        askTheFoolForAPause();
                     }
                 }, 150);
             }
 
-            function handleVideoPaused(event) {
+            function witnessThePause(event) {
                 if (
                     !trackedPlaybackId ||
                     event.playbackId !== trackedPlaybackId
@@ -178,7 +184,7 @@ function init() {
                 if (pendingOwnPause) {
                     pendingOwnPause = false;
 
-                    cancelTimer(ownPauseTimer);
+                    dismissTheMessenger(ownPauseTimer);
                     ownPauseTimer = null;
 
                     return;
@@ -188,10 +194,10 @@ function init() {
                     "[FocusPause] Independent pause detected"
                 );
 
-                clearTracking();
+                buryTheOldProphecy();
             }
 
-            function handleVideoResumed(event) {
+            function witnessTheReturn(event) {
                 if (
                     !trackedPlaybackId ||
                     event.playbackId !== trackedPlaybackId
@@ -199,15 +205,15 @@ function init() {
                     return;
                 }
 
-                // A resume event means playback was resumed independently.
+                // Someone else resumed it. The Fool shall not take credit. Praise the Fool!
                 console.log(
                     "[FocusPause] Independent resume detected"
                 );
 
-                clearTracking();
+                buryTheOldProphecy();
             }
 
-            function handleVideoLoaded(event) {
+            function witnessANewJourney(event) {
                 if (
                     trackedPlaybackId &&
                     event.playbackId !== trackedPlaybackId
@@ -216,36 +222,36 @@ function init() {
                         "[FocusPause] New playback detected"
                     );
 
-                    clearTracking();
+                    buryTheOldProphecy();
                 }
             }
 
-            function handleVideoTerminated(event) {
+            function witnessTheEnd(event) {
                 if (
                     trackedPlaybackId &&
                     event.playbackId === trackedPlaybackId
                 ) {
-                    clearTracking();
+                    buryTheOldProphecy();
                 }
             }
 
-            function installBridge(root, head) {
+            // A tiny gate to the spirit world: it reports window focus to the plugin runtime.
+            function openTheSpiritWorldGate(root, head) {
                 if (!root || !head) {
                     console.error(
                         "[FocusPause] Could not find document root"
                     );
-
                     return;
                 }
 
                 removeBlurListener = root.addEventListener(
                     EVENT_BLUR,
-                    () => scheduleFocusChange(false)
+                    () => sequenceTheFateOfFocus(false)
                 );
 
                 removeFocusListener = root.addEventListener(
                     EVENT_FOCUS,
-                    () => scheduleFocusChange(true)
+                    () => sequenceTheFateOfFocus(true)
                 );
 
                 const bridgeSource = [
@@ -298,7 +304,6 @@ function init() {
                         console.error(
                             "[FocusPause] Could not create bridge script"
                         );
-
                         return;
                     }
 
@@ -314,27 +319,27 @@ function init() {
 
             videoCore.addEventListener(
                 "video-paused",
-                handleVideoPaused
+                witnessThePause
             );
 
             videoCore.addEventListener(
                 "video-resumed",
-                handleVideoResumed
+                witnessTheReturn
             );
 
             videoCore.addEventListener(
                 "video-loaded",
-                handleVideoLoaded
+                witnessANewJourney
             );
 
             videoCore.addEventListener(
                 "video-terminated",
-                handleVideoTerminated
+                witnessTheEnd
             );
 
             ctx.dom.queryOne("html").then((root) => {
                 ctx.dom.queryOne("head").then((head) => {
-                    installBridge(root, head);
+                    openTheSpiritWorldGate(root, head);
                 });
             });
 
