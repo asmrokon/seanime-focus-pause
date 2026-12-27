@@ -2,7 +2,7 @@
     "id": "focuspause",
     "name": "FocusPause",
     "version": "1.0.0",
-    "manifestURI": "https://raw.githubusercontent.com/asmrokon/seanime-focus-pause/main/focuspause.json",
+    "manifestURI": "https://raw.githubusercontent.com/asmrokon/seanime-focus-pause/main/focus-pause.json",
     "language": "javascript",
     "type": "plugin",
     "description": "Automatically pauses video when Seanime loses focus and resumes when focused again.",
